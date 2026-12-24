@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kiddy-safeer-v3-flat';
+const CACHE_NAME = 'kiddy-safeer-v4-safeer-theme';
 const CORE_ASSETS = [
   './',
   './index.html',
