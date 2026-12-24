@@ -1,40 +1,1392 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="bn">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#ff8a00">
-  <meta name="description" content="Kiddy Safeerul Qur'an - 150 Qur'anic Arabic Words interactive learning and quiz game">
-  <title>Kiddy Safeerul Qur'an | 150 Words Quiz</title>
-  <link rel="icon" href="assets/safeer-logo.png">
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F59E0B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="description" content="Kiddy Safeerul Qur'an — 150 Qur'anic Arabic Words with Arabic, Bangla & English studio audio, flashcards, and fun games for kids.">
+<title>Kiddy Safeerul Qur'an · ১৫০ কুরআনিক শব্দ</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Fredoka:wght@500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFBF2;
+  --surface:#FFFFFF;
+  --surface-soft:#FFF5E4;
+  --ink:#182438;
+  --muted:#5B677B;
+  --brand:#F59E0B;
+  --brand-deep:#D97706;
+  --emerald:#0D8A6A;
+  --emerald-soft:#E6F7F1;
+  --blue:#2563EB;
+  --rose:#E11D48;
+  --border:#EFE4D2;
+  --shadow:0 8px 24px rgba(24,36,56,.07);
+  --shadow-lg:0 14px 34px rgba(24,36,56,.11);
+  --radius:22px;
+  --safe-bottom:env(safe-area-inset-bottom, 0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:#F3EBDD;color:var(--ink);font-family:'Hind Siliguri','Fredoka',system-ui,-apple-system,sans-serif;overflow-x:hidden}
+.ar-text{font-family:'Amiri','Traditional Arabic','Scheherazade New',serif;direction:rtl;line-height:1.45}
+.app-frame{
+  max-width:480px;min-height:100dvh;margin:0 auto;background:var(--bg);
+  position:relative;display:flex;flex-direction:column;
+  box-shadow:0 0 40px rgba(24,36,56,.10);overflow-x:hidden;
+}
+
+/* Sticky Compact Header */
+.topbar{
+  position:sticky;top:0;z-index:40;
+  background:rgba(255,251,242,.92);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+.brand-btn{
+  display:flex;align-items:center;gap:8px;border:0;background:transparent;padding:0;cursor:pointer;text-align:left;min-width:0;
+}
+.brand-logo{height:34px;width:auto;border-radius:9px;object-fit:contain;flex-shrink:0}
+.brand-titles{display:flex;flex-direction:column;min-width:0}
+.brand-name{font-family:'Fredoka','Hind Siliguri',sans-serif;font-weight:700;font-size:15px;color:var(--ink);line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-sub{font-size:11px;color:var(--emerald);font-weight:600;line-height:1.1}
+.top-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.stat-pill{
+  display:inline-flex;align-items:center;gap:4px;
+  background:#FFF;border:1px solid var(--border);border-radius:999px;
+  padding:5px 9px;font-size:12px;font-weight:700;color:var(--ink);
+}
+.icon-btn{
+  width:34px;height:34px;border-radius:50%;border:1px solid var(--border);
+  background:#FFF;display:inline-flex;align-items:center;justify-content:center;
+  font-size:15px;cursor:pointer;transition:transform .12s;
+}
+.icon-btn:active{transform:scale(.92)}
+.lang-toggle{
+  display:inline-flex;background:#F3E7D3;border-radius:999px;padding:2px;border:1px solid var(--border);
+}
+.lang-toggle button{
+  border:0;background:transparent;font-family:inherit;font-size:11px;font-weight:700;
+  padding:4px 8px;border-radius:999px;cursor:pointer;color:var(--muted);transition:all .15s;
+}
+.lang-toggle button.active{background:var(--ink);color:#FFF}
+
+/* Main Scrollable Content */
+.main{flex:1;padding:14px 14px calc(86px + var(--safe-bottom));display:flex;flex-direction:column;gap:14px}
+
+/* Install Banner */
+.install-bar{
+  display:none;align-items:center;justify-content:space-between;gap:10px;
+  background:linear-gradient(135deg,#0D8A6A,#0F766E);color:#FFF;
+  padding:10px 14px;border-radius:16px;font-size:13px;font-weight:600;box-shadow:var(--shadow);
+}
+.install-bar.show{display:flex}
+.install-bar button{
+  border:0;background:#FFF;color:#0D8A6A;font-weight:700;font-family:inherit;
+  padding:6px 12px;border-radius:999px;font-size:12px;cursor:pointer;white-space:nowrap;
+}
+
+/* Hero Card */
+.hero-card{
+  background:linear-gradient(140deg,#FF9900 0%,#F59E0B 48%,#0D8A6A 130%);
+  color:#FFF;border-radius:26px;padding:18px 18px 16px;position:relative;overflow:hidden;
+  box-shadow:var(--shadow-lg);
+}
+.hero-card::after{
+  content:'قُرْآنٌ';font-family:'Amiri',serif;position:absolute;right:-8px;top:-14px;
+  font-size:94px;opacity:.13;pointer-events:none;line-height:1;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.22);
+  backdrop-filter:blur(6px);padding:4px 11px;border-radius:999px;font-size:12px;font-weight:700;margin-bottom:8px;
+}
+.hero-title{margin:0 0 6px;font-size:23px;line-height:1.22;font-weight:700}
+.hero-desc{margin:0 0 14px;font-size:13.5px;line-height:1.45;opacity:.95}
+.hero-progress-wrap{background:rgba(255,255,255,.22);border-radius:14px;padding:10px 12px;margin-bottom:14px}
+.hero-prog-row{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;margin-bottom:6px}
+.prog-track{height:9px;background:rgba(255,255,255,.32);border-radius:999px;overflow:hidden}
+.prog-fill{height:100%;background:#FFF;border-radius:999px;transition:width .4s ease}
+.hero-cta-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{
+  border:0;border-radius:16px;padding:12px 14px;font-family:inherit;font-size:14.5px;font-weight:700;
+  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  transition:transform .12s,box-shadow .12s;
+}
+.btn:active{transform:scale(.96)}
+.btn-white{background:#FFF;color:var(--ink);box-shadow:0 4px 12px rgba(0,0,0,.12)}
+.btn-glass{background:rgba(255,255,255,.22);color:#FFF;border:1.5px solid rgba(255,255,255,.45)}
+.btn-primary{background:linear-gradient(135deg,#F59E0B,#EA580C);color:#FFF;box-shadow:0 6px 16px rgba(234,88,12,.28)}
+.btn-emerald{background:linear-gradient(135deg,#10B981,#0D8A6A);color:#FFF;box-shadow:0 6px 16px rgba(13,138,106,.25)}
+.btn-soft{background:#FFF;color:var(--ink);border:1.5px solid var(--border)}
+
+/* Section Header */
+.sec-head{display:flex;align-items:center;justify-content:space-between;margin-top:2px}
+.sec-head h2{margin:0;font-size:17px;font-weight:700;color:var(--ink)}
+.sec-head span{font-size:12.5px;font-weight:600;color:var(--muted)}
+
+/* Topic Cards Grid */
+.cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cat-card{
+  background:var(--surface);border:1.5px solid var(--border);border-radius:20px;padding:13px 12px;
+  display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow);cursor:pointer;
+  transition:transform .14s,border-color .14s;position:relative;overflow:hidden;text-align:left;
+}
+.cat-card:active{transform:scale(.97)}
+.cat-top{display:flex;align-items:center;justify-content:space-between}
+.cat-ico{
+  width:42px;height:42px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+  font-size:23px;
+}
+.cat-count{font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:#F7F1E5;color:var(--ink)}
+.cat-name{font-size:14px;font-weight:700;color:var(--ink);line-height:1.25}
+.cat-sub{font-size:11.5px;color:var(--muted);line-height:1.2}
+.cat-bar{height:6px;background:#F1E8D9;border-radius:999px;overflow:hidden}
+.cat-bar > i{display:block;height:100%;border-radius:999px}
+.cat-btns{display:flex;gap:6px;margin-top:2px}
+.mini-btn{
+  flex:1;border:0;border-radius:10px;padding:6px 4px;font-family:inherit;font-size:11.5px;font-weight:700;
+  cursor:pointer;text-align:center;
+}
+.mini-learn{background:#FFF4E0;color:#B45309}
+.mini-quiz{background:#E6F7F1;color:#0D8A6A}
+
+/* Horizontal Filter Pills */
+.pill-scroll{
+  display:flex;gap:7px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none;-ms-overflow-style:none;
+}
+.pill-scroll::-webkit-scrollbar{display:none}
+.chip{
+  flex-shrink:0;border:1.5px solid var(--border);background:#FFF;color:var(--ink);
+  padding:7px 12px;border-radius:999px;font-family:inherit;font-size:12.5px;font-weight:600;
+  cursor:pointer;white-space:nowrap;transition:all .15s;
+}
+.chip.active{background:var(--ink);color:#FFF;border-color:var(--ink)}
+
+/* Flashcard Studio */
+.fc-card{
+  border-radius:28px;padding:18px 16px;color:#FFF;box-shadow:var(--shadow-lg);
+  position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;
+  min-height:360px;justify-content:space-between;
+}
+.fc-top{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.fc-pill{
+  background:rgba(255,255,255,.22);backdrop-filter:blur(6px);
+  padding:5px 11px;border-radius:999px;font-size:12px;font-weight:700;
+}
+.fc-emoji-box{
+  width:106px;height:106px;border-radius:30px;background:rgba(255,255,255,.94);
+  display:flex;align-items:center;justify-content:center;font-size:60px;
+  box-shadow:0 12px 26px rgba(0,0,0,.15);margin:10px 0 6px;cursor:pointer;
+  transition:transform .16s;
+}
+.fc-emoji-box:active{transform:scale(.93)}
+.fc-arabic{font-size:52px;font-weight:700;margin:2px 0 4px;text-shadow:0 3px 10px rgba(0,0,0,.16)}
+.fc-meanings{
+  width:100%;background:rgba(255,255,255,.18);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.28);border-radius:18px;padding:10px 14px;
+  display:flex;flex-direction:column;gap:2px;margin:6px 0 12px;
+}
+.fc-bn{font-size:21px;font-weight:700;line-height:1.25}
+.fc-en{font-size:16px;font-weight:600;opacity:.95}
+.audio-row{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.aud-btn{
+  border:0;border-radius:14px;padding:9px 6px;background:rgba(255,255,255,.95);color:var(--ink);
+  font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:4px;
+  box-shadow:0 4px 10px rgba(0,0,0,.10);transition:transform .12s;
+}
+.aud-btn:active{transform:scale(.94)}
+.aud-btn.playing{background:#FEF08A;color:#854D0E;transform:scale(1.03)}
+.fc-playall{
+  width:100%;margin-top:8px;border:1.5px solid rgba(255,255,255,.55);
+  background:rgba(255,255,255,.20);color:#FFF;border-radius:14px;padding:9px;
+  font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;
+}
+.fc-nav{display:grid;grid-template-columns:1fr 1.35fr 1fr;gap:9px}
+
+/* Games Hub & Active Game */
+.game-mode-card{
+  background:#FFF;border:1.5px solid var(--border);border-radius:20px;padding:14px;
+  display:flex;align-items:center;gap:12px;cursor:pointer;box-shadow:var(--shadow);
+  transition:transform .12s,border-color .15s;text-align:left;width:100%;
+}
+.game-mode-card:active{transform:scale(.98)}
+.game-mode-card.selected{border-color:var(--brand);background:#FFF9EE}
+.gm-ico{
+  width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;
+  font-size:27px;flex-shrink:0;
+}
+.gm-body{flex:1}
+.gm-title{font-size:15.5px;font-weight:700;color:var(--ink)}
+.gm-desc{font-size:12.5px;color:var(--muted);line-height:1.35;margin-top:2px}
+
+.quiz-card{
+  background:#FFF;border:1.5px solid var(--border);border-radius:24px;padding:16px;box-shadow:var(--shadow);
+}
+.q-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-size:13px;font-weight:700}
+.q-prompt-box{
+  background:linear-gradient(145deg,#FFF7E6,#FEF3C7);border:1.5px solid #FDE68A;
+  border-radius:20px;padding:18px 14px;text-align:center;margin-bottom:14px;
+}
+.q-options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.q-opt{
+  background:#FFF;border:2px solid var(--border);border-radius:18px;padding:14px 10px;
+  cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  min-height:92px;font-family:inherit;color:var(--ink);transition:all .14s;text-align:center;
+}
+.q-opt:active{transform:scale(.96)}
+.q-opt.correct{background:#DCFCE7;border-color:#16A34A;color:#14532D}
+.q-opt.wrong{background:#FFE4E6;border-color:#E11D48;color:#881337}
+.q-opt .opt-em{font-size:32px;line-height:1.1}
+.q-opt .opt-ar{font-size:28px;font-weight:700}
+.q-opt .opt-txt{font-size:15px;font-weight:700}
+.q-opt .opt-sub{font-size:12px;color:var(--muted);font-weight:600}
+
+/* Match Game Board */
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.match-col{display:flex;flex-direction:column;gap:9px}
+.match-tile{
+  background:#FFF;border:2px solid var(--border);border-radius:16px;padding:12px 10px;
+  min-height:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  cursor:pointer;text-align:center;transition:all .14s;font-family:inherit;color:var(--ink);
+}
+.match-tile.sel{border-color:#F59E0B;background:#FFFBEB;transform:scale(1.02);box-shadow:0 4px 14px rgba(245,158,11,.22)}
+.match-tile.done{background:#DCFCE7;border-color:#22C55E;opacity:.65;pointer-events:none}
+.match-tile.bad{background:#FFE4E6;border-color:#E11D48;animation:shake .3s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* Word Bank */
+.search-box{
+  width:100%;padding:12px 14px;border-radius:16px;border:1.5px solid var(--border);
+  background:#FFF;font-family:inherit;font-size:14.5px;color:var(--ink);outline:none;
+}
+.search-box:focus{border-color:var(--brand)}
+.wb-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wb-card{
+  background:#FFF;border:1.5px solid var(--border);border-radius:18px;padding:12px 10px;
+  display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;
+  box-shadow:0 4px 12px rgba(24,36,56,.05);position:relative;cursor:pointer;transition:transform .12s;
+}
+.wb-card:active{transform:scale(.97)}
+.wb-card.learned{border-color:#86EFAC;background:#F7FEF9}
+.wb-chk{position:absolute;top:8px;right:8px;font-size:14px}
+.wb-em{font-size:32px;line-height:1.1}
+.wb-ar{font-size:26px;font-weight:700;color:var(--ink)}
+.wb-bn{font-size:14px;font-weight:700;color:var(--emerald)}
+.wb-en{font-size:12px;color:var(--muted);font-weight:600}
+.wb-aud-mini{display:flex;gap:4px;margin-top:4px;width:100%}
+.wb-aud-mini button{
+  flex:1;border:1px solid var(--border);background:#FFFBF2;border-radius:9px;padding:4px 2px;
+  font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;color:var(--ink);
+}
+
+/* Stars & Certificate */
+.stats-4{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat-box{
+  background:#FFF;border:1.5px solid var(--border);border-radius:18px;padding:14px 12px;
+  text-align:center;box-shadow:var(--shadow);
+}
+.stat-num{font-size:26px;font-weight:700;color:var(--ink);line-height:1.1}
+.stat-lbl{font-size:12px;font-weight:600;color:var(--muted);margin-top:4px}
+.badge-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.badge-item{
+  background:#FFF;border:1.5px solid var(--border);border-radius:16px;padding:12px 6px;
+  text-align:center;opacity:.45;filter:grayscale(.85);
+}
+.badge-item.unlocked{opacity:1;filter:none;border-color:#FCD34D;background:#FFFDF0}
+.badge-ico{font-size:28px;margin-bottom:4px}
+.badge-nm{font-size:11.5px;font-weight:700;line-height:1.2}
+.cert-box{
+  background:linear-gradient(145deg,#FFFDF7,#FFF4D6);border:2px solid #F59E0B;
+  border-radius:22px;padding:16px;text-align:center;box-shadow:var(--shadow);
+}
+.cert-canvas{width:100%;height:auto;border-radius:14px;border:1px solid #E5C168;margin-top:10px;display:block}
+
+/* Credits Footer */
+.credits-box{
+  margin-top:6px;padding:14px;border-radius:18px;background:#FFF;border:1px solid var(--border);
+  text-align:center;font-size:12px;color:var(--muted);line-height:1.6;
+}
+.credits-box strong{color:var(--ink)}
+
+/* Fixed Bottom Tab Bar */
+.bottom-nav{
+  position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+  width:100%;max-width:480px;z-index:50;
+  background:rgba(255,255,255,.96);backdrop-filter:blur(12px);
+  border-top:1px solid var(--border);
+  padding:6px 6px calc(6px + var(--safe-bottom));
+  display:grid;grid-template-columns:repeat(5,1fr);gap:2px;
+  box-shadow:0 -6px 20px rgba(24,36,56,.06);
+}
+.tab-btn{
+  border:0;background:transparent;padding:6px 2px;border-radius:14px;
+  display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;
+  color:var(--muted);font-family:inherit;font-size:11px;font-weight:700;transition:all .15s;
+}
+.tab-btn .t-ico{font-size:20px;line-height:1.1}
+.tab-btn.active{color:var(--brand-deep);background:#FFF4E0}
+
+/* Toast & Confetti */
+.toast{
+  position:fixed;bottom:calc(78px + var(--safe-bottom));left:50%;transform:translateX(-50%) translateY(20px);
+  background:#182438;color:#FFF;padding:9px 16px;border-radius:999px;font-size:13px;font-weight:600;
+  opacity:0;pointer-events:none;transition:all .22s;z-index:80;white-space:nowrap;
+  box-shadow:0 8px 20px rgba(0,0,0,.22);
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.confetti-piece{
+  position:fixed;top:-12px;width:9px;height:14px;border-radius:3px;z-index:90;pointer-events:none;
+  animation:fall 2.1s cubic-bezier(.25,.7,.5,1) forwards;
+}
+@keyframes fall{
+  0%{transform:translateY(0) translateX(0) rotate(0deg);opacity:1}
+  100%{transform:translateY(100vh) translateX(var(--dx)) rotate(540deg);opacity:0}
+}
+</style>
 </head>
 <body>
-  <div class="bg-orb orb-one"></div><div class="bg-orb orb-two"></div><div class="bg-orb orb-three"></div>
-  <header class="site-header">
-    <button class="brand" data-route="home" aria-label="Go to Home">
-      <img src="assets/safeer-logo.png" alt="Safeer logo" class="brand-logo">
-      <span class="brand-copy"><strong>Kiddy Safeerul Quran</strong></span>
+<div class="app-frame">
+  <header class="topbar">
+    <button class="brand-btn" onclick="go('home')" aria-label="Home">
+      <img src="safeer-logo-sm.png" alt="Kiddy Safeer Logo" class="brand-logo">
+      <div class="brand-titles">
+        <span class="brand-name" id="hdrTitle">Kiddy Safeer</span>
+        <span class="brand-sub" id="hdrSub">১৫০ কুরআনিক শব্দ</span>
+      </div>
     </button>
-    <nav class="top-nav" aria-label="Main navigation">
-      <button data-route="home" class="nav-btn active">🏠 Home</button>
-      <button data-route="learn" class="nav-btn">📖 Learn</button>
-      <button data-route="quiz" class="nav-btn">🎮 Quiz</button>
-      <button data-route="words" class="nav-btn">🔎 Word Bank</button>
-      <button data-route="progress" class="nav-btn">🏆 Progress</button>
-    </nav>
+    <div class="top-actions">
+      <span class="stat-pill" id="hdrStars">⭐ 0</span>
+      <button class="icon-btn" id="muteBtn" onclick="toggleMute()" aria-label="Toggle Sound">🔊</button>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button id="btnBn" class="active" onclick="setLang('bn')">বাংলা</button>
+        <button id="btnEn" onclick="setLang('en')">EN</button>
+      </div>
+    </div>
   </header>
 
-  <main id="app" class="app-shell" tabindex="-1"></main>
+  <main class="main" id="app"></main>
 
-  <footer>
-    <div><strong>Kiddy Safeerul Qur'an</strong> · 150 Qur'anic Words · 13 Topics</div>
-    <div>Compiled &amp; Designed by <strong>Dr. Abul Kalam Azad</strong> &amp; <strong>Eng. Mishrat Azad</strong></div>
-    <div class="developer-credit">Website Concept &amp; Development by <strong>FM Shoriful Islam</strong></div>
-  </footer>
+  <nav class="bottom-nav" id="bottomNav" aria-label="Main Navigation"></nav>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <script src="data.js"></script>
-  <script src="app.js"></script>
+<script src="data.js"></script>
+<script>
+const CATS = window.SAFEER_CATEGORIES;
+const CAT_KEYS = Object.keys(CATS);
+const WORDS = window.SAFEER_WORDS;
+
+const I18N = {
+  bn: {
+    hdrTitle: 'কিডি সাফির',
+    hdrSub: '১৫০ কুরআনিক শব্দ',
+    installMsg: '📲 হোম স্ক্রিনে ইন্সটল করুন — অফলাইনেও চলবে!',
+    installBtn: 'ইন্সটল',
+    heroBadge: '✨ ৩ ভাষায় স্টুডিও অডিও • ১০০% ফ্রি',
+    heroTitle: 'খেলতে খেলতে শিখবে ১৫০টি কুরআনিক শব্দ!',
+    heroDesc: 'ছবি দেখে, আরবি-বাংলা-ইংরেজি স্পষ্ট অডিও শুনে ও মজার গেম খেলে কুরআনের শব্দ শিখুন।',
+    learnedProgress: 'শেখা হয়েছে',
+    btnLearnNow: '📖 শেখা শুরু করুন',
+    btnPlayGame: '🎮 গেম খেলুন',
+    topicsTitle: '১৩টি মজার টপিক',
+    topicsSub: 'টপিক বেছে নিন',
+    wordsUnit: 'শব্দ',
+    learnMini: 'শিখুন',
+    quizMini: 'কুইজ',
+    allTopics: 'সব টপিক',
+    tabHome: 'হোম',
+    tabLearn: 'শিখুন',
+    tabGame: 'গেম',
+    tabWords: 'শব্দ',
+    tabStars: 'স্টার',
+    audAr: '🔊 আরবি',
+    audBn: '🔊 বাংলা',
+    audEn: '🔊 English',
+    playAll: '▶ ৩ ভাষায় একসাথে শুনুন',
+    prev: '◀ আগের',
+    next: 'পরের ▶',
+    markLearned: '✅ শিখেছি',
+    learnedDone: '🌟 শেখা হয়েছে',
+    toastLearned: 'দারুণ! শেখা তালিকায় যুক্ত হয়েছে ✅',
+    toastUnlearned: 'শেখা তালিকা থেকে সরানো হয়েছে',
+    gameHubTitle: 'মজার গেম বেছে নিন',
+    gameHubSub: 'খেলতে খেলতে মনে রাখো',
+    modeListenTitle: 'শুনে বাছাই করো (Listen & Pick)',
+    modeListenDesc: 'আরবি উচ্চারণ শুনে সঠিক ছবি ও অর্থ বাছাই করো।',
+    modeMatchTitle: 'জোড়া মিলাও (Match Pairs)',
+    modeMatchDesc: 'বামের আরবি শব্দের সাথে ডানের সঠিক ছবি ও অর্থ মিলাও।',
+    modeQuizTitle: 'স্মার্ট ৪-অপশন কুইজ',
+    modeQuizDesc: 'ছবি, আরবি, বাংলা ও ইংরেজি মিশিয়ে চটপট কুইজ খেলো।',
+    startGame: '🚀 গেম শুরু করুন',
+    roundLabel: 'প্রশ্ন',
+    scoreLabel: 'স্কোর',
+    tapToHear: '🔊 শুনতে ট্যাপ করুন',
+    pickRight: 'সঠিক উত্তরটি বেছে নাও:',
+    matchHint: 'বামের আরবি শব্দে ট্যাপ করে ডানের সঠিক অর্থে মিলাও!',
+    greatJob: 'মাশাআল্লাহ! দারুণ হয়েছে! 🎉',
+    starsEarned: 'স্টার পেয়েছো',
+    playAgain: '🔄 আবার খেলুন',
+    backGames: 'গেম মেনু',
+    searchPlaceholder: '🔎 আরবি, বাংলা বা ইংরেজি শব্দ খুঁজুন...',
+    noResults: 'কোনো শব্দ পাওয়া যায়নি',
+    statsLearned: 'শেখা শব্দ',
+    statsStars: 'মোট স্টার',
+    statsQuizzes: 'গেম জয়',
+    statsBest: 'সেরা স্কোর',
+    badgesTitle: 'অ্যাচিভমেন্ট ব্যাজ',
+    certTitle: '🏆 শিশুর অ্যাচিভমেন্ট সার্টিফিকেট',
+    certSub: 'শিশুর নাম লিখে সুন্দর সার্টিফিকেট ডাউনলোড করুন',
+    certPlaceholder: 'শিশুর নাম লিখুন (যেমন: আয়েশা / উমর)',
+    certBtn: '⬇️ সার্টিফিকেট ডাউনলোড (PNG)',
+    resetProgress: 'প্রোগ্রেস রিসেট করুন',
+    resetConfirm: 'সব প্রোগ্রেস মুছে নতুন করে শুরু করতে চান?'
+  },
+  en: {
+    hdrTitle: 'Kiddy Safeer',
+    hdrSub: "150 Qur'anic Words",
+    installMsg: '📲 Install on Home Screen — works offline too!',
+    installBtn: 'Install',
+    heroBadge: '✨ 3-Language Studio Audio • 100% Free',
+    heroTitle: "Learn 150 Qur'anic Words Through Play!",
+    heroDesc: 'Explore vibrant flashcards with studio Arabic, Bangla & English audio and 3 fun games.',
+    learnedProgress: 'Words Learned',
+    btnLearnNow: '📖 Start Learning',
+    btnPlayGame: '🎮 Play Games',
+    topicsTitle: '13 Fun Topics',
+    topicsSub: 'Choose a topic',
+    wordsUnit: 'words',
+    learnMini: 'Learn',
+    quizMini: 'Quiz',
+    allTopics: 'All Topics',
+    tabHome: 'Home',
+    tabLearn: 'Learn',
+    tabGame: 'Games',
+    tabWords: 'Words',
+    tabStars: 'Stars',
+    audAr: '🔊 Arabic',
+    audBn: '🔊 Bangla',
+    audEn: '🔊 English',
+    playAll: '▶ Listen in All 3 Languages',
+    prev: '◀ Prev',
+    next: 'Next ▶',
+    markLearned: '✅ Mark Learned',
+    learnedDone: '🌟 Learned',
+    toastLearned: 'Awesome! Marked as learned ✅',
+    toastUnlearned: 'Removed from learned list',
+    gameHubTitle: 'Choose a Fun Game',
+    gameHubSub: 'Play & remember easily',
+    modeListenTitle: 'Listen & Pick',
+    modeListenDesc: 'Hear the studio Arabic pronunciation and tap the right picture.',
+    modeMatchTitle: 'Match Pairs',
+    modeMatchDesc: 'Tap an Arabic word on the left and match its meaning on the right.',
+    modeQuizTitle: 'Smart 4-Option Quiz',
+    modeQuizDesc: 'Mixed visual, Arabic, Bangla, and English challenge.',
+    startGame: '🚀 Start Game',
+    roundLabel: 'Question',
+    scoreLabel: 'Score',
+    tapToHear: '🔊 Tap to listen',
+    pickRight: 'Choose the correct answer:',
+    matchHint: 'Tap an Arabic word on the left, then tap its matching card on the right!',
+    greatJob: 'MashaAllah! Great Job! 🎉',
+    starsEarned: 'Stars Earned',
+    playAgain: '🔄 Play Again',
+    backGames: 'Games Menu',
+    searchPlaceholder: '🔎 Search Arabic, Bangla, or English...',
+    noResults: 'No matching words found',
+    statsLearned: 'Words Learned',
+    statsStars: 'Total Stars',
+    statsQuizzes: 'Games Won',
+    statsBest: 'Best Score',
+    badgesTitle: 'Achievement Badges',
+    certTitle: "🏆 Kid's Achievement Certificate",
+    certSub: "Enter your child's name to download a printable certificate",
+    certPlaceholder: 'Enter child name (e.g., Ayesha / Umar)',
+    certBtn: '⬇️ Download Certificate (PNG)',
+    resetProgress: 'Reset Progress',
+    resetConfirm: 'Reset all learned words and stars?'
+  }
+};
+
+const STORE_KEY = 'kiddy_safeer_v2_state';
+function loadStore() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+    return {
+      lang: raw.lang || 'bn',
+      muted: !!raw.muted,
+      learned: new Set(Array.isArray(raw.learned) ? raw.learned : []),
+      stars: Number(raw.stars || 0),
+      gamesWon: Number(raw.gamesWon || 0),
+      bestScore: Number(raw.bestScore || 0),
+      childName: raw.childName || ''
+    };
+  } catch {
+    return { lang: 'bn', muted: false, learned: new Set(), stars: 0, gamesWon: 0, bestScore: 0, childName: '' };
+  }
+}
+const store = loadStore();
+function saveStore() {
+  localStorage.setItem(STORE_KEY, JSON.stringify({
+    lang: store.lang,
+    muted: store.muted,
+    learned: Array.from(store.learned),
+    stars: store.stars,
+    gamesWon: store.gamesWon,
+    bestScore: store.bestScore,
+    childName: store.childName
+  }));
+}
+
+const state = {
+  route: 'home',
+  learnCat: 'all',
+  learnIdx: 0,
+  wbCat: 'all',
+  wbQuery: '',
+  gameCat: 'all',
+  gameMode: 'listen',
+  activeGame: null,
+  deferredInstall: null
+};
+
+const t = (k) => I18N[store.lang][k] || I18N.en[k] || k;
+const pad3 = (n) => String(n).padStart(3, '0');
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const catWords = (k) => k === 'all' ? WORDS : WORDS.filter((w) => w.category === k);
+const shuffle = (arr) => { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+/* Studio Audio Sprite Engine (Web Audio API + HTMLAudio Fallback) */
+const SPRITES = window.SAFEER_SPRITES || {};
+const spriteBuffers = {};
+const spriteLoading = {};
+let activeSource = null;
+let activeHtmlAudio = null;
+let activeStopTimer = null;
+let playSeqToken = 0;
+
+function getAudioCtx() {
+  audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+  return audioCtx;
+}
+
+function loadSpriteBuffer(lang) {
+  if (spriteBuffers[lang]) return Promise.resolve(spriteBuffers[lang]);
+  if (spriteLoading[lang]) return spriteLoading[lang];
+  spriteLoading[lang] = fetch(`audio_${lang}.mp3`)
+    .then((r) => { if (!r.ok) throw new Error('HTTP'); return r.arrayBuffer(); })
+    .then((buf) => getAudioCtx().decodeAudioData(buf))
+    .then((decoded) => { spriteBuffers[lang] = decoded; return decoded; })
+    .catch(() => null);
+  return spriteLoading[lang];
+}
+
+function stopAudio() {
+  playSeqToken++;
+  if (activeStopTimer) { clearTimeout(activeStopTimer); activeStopTimer = null; }
+  if (activeSource) {
+    try { activeSource.onended = null; activeSource.stop(); } catch {}
+    activeSource = null;
+  }
+  if (activeHtmlAudio) {
+    try { activeHtmlAudio.pause(); } catch {}
+    activeHtmlAudio = null;
+  }
+  document.querySelectorAll('.aud-btn.playing').forEach((b) => b.classList.remove('playing'));
+}
+
+function playSpriteSegment(id, lang, btnEl) {
+  const seg = SPRITES[lang] && SPRITES[lang][id - 1];
+  if (!seg) return Promise.resolve();
+  const [startSec, durSec] = seg;
+  return new Promise(async (resolve) => {
+    if (btnEl) btnEl.classList.add('playing');
+    const done = () => {
+      if (btnEl) btnEl.classList.remove('playing');
+      resolve();
+    };
+    const buf = await loadSpriteBuffer(lang);
+    if (buf) {
+      try {
+        const ctx = getAudioCtx();
+        const src = ctx.createBufferSource();
+        src.buffer = buf;
+        src.connect(ctx.destination);
+        activeSource = src;
+        src.onended = () => { if (activeSource === src) activeSource = null; done(); };
+        src.start(0, Math.max(0, startSec - 0.01), durSec + 0.05);
+        return;
+      } catch {}
+    }
+    // Fallback for file:// or non-WebAudio environments
+    try {
+      const a = new Audio(`audio_${lang}.mp3`);
+      activeHtmlAudio = a;
+      const playAt = () => {
+        a.currentTime = startSec;
+        a.play().catch(done);
+        activeStopTimer = setTimeout(() => { try { a.pause(); } catch {} done(); }, Math.ceil((durSec + 0.08) * 1000));
+      };
+      a.onloadedmetadata = playAt;
+      a.onerror = done;
+      a.load();
+    } catch { done(); }
+  });
+}
+
+function playWordAudio(id, lang, btnEl) {
+  if (store.muted) return Promise.resolve();
+  stopAudio();
+  return playSpriteSegment(id, lang, btnEl);
+}
+
+async function playAllThree(id) {
+  if (store.muted) return;
+  stopAudio();
+  const myToken = ++playSeqToken;
+  for (const lg of ['ar', 'bn', 'en']) {
+    if (myToken !== playSeqToken) return;
+    const btn = document.getElementById(`aud-${lg}`);
+    await playSpriteSegment(id, lg, btn);
+    if (myToken !== playSeqToken) return;
+    await new Promise((r) => setTimeout(r, 220));
+  }
+}
+
+let audioCtx = null;
+function playSfx(type) {
+  if (store.muted) return;
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const now = audioCtx.currentTime;
+    const o = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    o.connect(g); g.connect(audioCtx.destination);
+    if (type === 'ok') {
+      o.type = 'sine';
+      o.frequency.setValueAtTime(523.25, now);
+      o.frequency.setValueAtTime(659.25, now + 0.08);
+      o.frequency.setValueAtTime(783.99, now + 0.16);
+      g.gain.setValueAtTime(0.16, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+      o.start(now); o.stop(now + 0.35);
+    } else if (type === 'bad') {
+      o.type = 'triangle';
+      o.frequency.setValueAtTime(220, now);
+      o.frequency.linearRampToValueAtTime(150, now + 0.22);
+      g.gain.setValueAtTime(0.14, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+      o.start(now); o.stop(now + 0.26);
+    } else if (type === 'win') {
+      [523, 659, 784, 1046].forEach((freq, idx) => {
+        const os = audioCtx.createOscillator();
+        const gn = audioCtx.createGain();
+        os.type = 'sine';
+        os.frequency.setValueAtTime(freq, now + idx * 0.09);
+        gn.gain.setValueAtTime(0.15, now + idx * 0.09);
+        gn.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.09 + 0.28);
+        os.connect(gn); gn.connect(audioCtx.destination);
+        os.start(now + idx * 0.09); os.stop(now + idx * 0.09 + 0.3);
+      });
+    }
+  } catch {}
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => el.classList.remove('show'), 2100);
+}
+function burstConfetti(n = 42) {
+  const colors = ['#F59E0B','#10B981','#3B82F6','#E11D48','#A855F7','#FACC15'];
+  for (let i = 0; i < n; i++) {
+    const d = document.createElement('i');
+    d.className = 'confetti-piece';
+    d.style.left = (Math.random() * 100) + 'vw';
+    d.style.background = colors[i % colors.length];
+    d.style.setProperty('--dx', (Math.random() * 180 - 90) + 'px');
+    d.style.animationDelay = (Math.random() * 0.4) + 's';
+    document.body.appendChild(d);
+    setTimeout(() => d.remove(), 2500);
+  }
+}
+
+function setLang(l) {
+  store.lang = l;
+  document.documentElement.lang = l;
+  saveStore();
+  render();
+}
+function toggleMute() {
+  store.muted = !store.muted;
+  if (store.muted) stopAudio();
+  saveStore();
+  updateHeader();
+}
+function go(route, opts = {}) {
+  stopAudio();
+  state.route = route;
+  if (opts.learnCat) { state.learnCat = opts.learnCat; state.learnIdx = 0; }
+  if (opts.gameCat) { state.gameCat = opts.gameCat; state.activeGame = null; }
+  if (route !== 'game') state.activeGame = null;
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  render();
+}
+function toggleLearned(id) {
+  if (store.learned.has(id)) {
+    store.learned.delete(id);
+    showToast(t('toastUnlearned'));
+  } else {
+    store.learned.add(id);
+    store.stars += 2;
+    playSfx('ok');
+    showToast(t('toastLearned'));
+  }
+  saveStore();
+  render();
+}
+
+function updateHeader() {
+  document.getElementById('hdrTitle').textContent = t('hdrTitle');
+  document.getElementById('hdrSub').textContent = t('hdrSub');
+  document.getElementById('hdrStars').textContent = `⭐ ${store.stars}`;
+  document.getElementById('muteBtn').textContent = store.muted ? '🔇' : '🔊';
+  document.getElementById('btnBn').classList.toggle('active', store.lang === 'bn');
+  document.getElementById('btnEn').classList.toggle('active', store.lang === 'en');
+}
+
+function renderBottomNav() {
+  const tabs = [
+    ['home', '🏠', t('tabHome')],
+    ['learn', '📖', t('tabLearn')],
+    ['game', '🎮', t('tabGame')],
+    ['words', '🔎', t('tabWords')],
+    ['stars', '🏆', t('tabStars')]
+  ];
+  document.getElementById('bottomNav').innerHTML = tabs.map(([r, ico, lbl]) => `
+    <button class="tab-btn ${state.route === r ? 'active' : ''}" onclick="go('${r}')">
+      <span class="t-ico">${ico}</span><span>${lbl}</span>
+    </button>
+  `).join('');
+}
+
+function creditsHTML() {
+  return `
+    <div class="credits-box">
+      <div><strong>Kiddy Safeerul Qur'an</strong> · 150 Qur'anic Words · 13 Topics</div>
+      <div>Compiled &amp; Designed by <strong>Dr. Abul Kalam Azad</strong> &amp; <strong>Eng. Mishrat Azad</strong></div>
+      <div>Website Concept &amp; Development by <strong>FM Shoriful Islam</strong></div>
+    </div>
+  `;
+}
+
+/* 1. HOME */
+function renderHome() {
+  const learnedCount = store.learned.size;
+  const pct = Math.round((learnedCount / WORDS.length) * 100);
+  const cards = CAT_KEYS.map((k) => {
+    const c = CATS[k];
+    const list = catWords(k);
+    const done = list.filter((w) => store.learned.has(w.id)).length;
+    const p = Math.round((done / list.length) * 100);
+    const title = store.lang === 'bn' ? c.bn : c.en;
+    const sub = store.lang === 'bn' ? c.en : c.bn;
+    return `
+      <div class="cat-card" onclick="go('learn',{learnCat:'${k}'})">
+        <div class="cat-top">
+          <div class="cat-ico" style="background:${c.color}1A">${c.icon}</div>
+          <span class="cat-count">${list.length} ${t('wordsUnit')}</span>
+        </div>
+        <div>
+          <div class="cat-name">${esc(title)}</div>
+          <div class="cat-sub">${esc(sub)}</div>
+        </div>
+        <div class="cat-bar"><i style="width:${p}%;background:${c.color}"></i></div>
+        <div class="cat-btns" onclick="event.stopPropagation()">
+          <button class="mini-btn mini-learn" onclick="go('learn',{learnCat:'${k}'})">📖 ${t('learnMini')}</button>
+          <button class="mini-btn mini-quiz" onclick="go('game',{gameCat:'${k}'})">🎮 ${t('quizMini')}</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  return `
+    <div class="install-bar ${state.deferredInstall ? 'show' : ''}" id="installBar">
+      <span>${t('installMsg')}</span>
+      <button onclick="triggerInstall()">${t('installBtn')}</button>
+    </div>
+    <section class="hero-card">
+      <div class="hero-badge">${t('heroBadge')}</div>
+      <h1 class="hero-title">${t('heroTitle')}</h1>
+      <p class="hero-desc">${t('heroDesc')}</p>
+      <div class="hero-progress-wrap">
+        <div class="hero-prog-row">
+          <span>${t('learnedProgress')}</span>
+          <span>${learnedCount} / ${WORDS.length} (${pct}%)</span>
+        </div>
+        <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
+      </div>
+      <div class="hero-cta-row">
+        <button class="btn btn-white" onclick="go('learn')">${t('btnLearnNow')}</button>
+        <button class="btn btn-glass" onclick="go('game')">${t('btnPlayGame')}</button>
+      </div>
+    </section>
+    <div class="sec-head">
+      <h2>${t('topicsTitle')}</h2>
+      <span>${t('topicsSub')}</span>
+    </div>
+    <section class="cat-grid">${cards}</section>
+    ${creditsHTML()}
+  `;
+}
+
+/* 2. LEARN FLASHCARDS */
+function renderLearn() {
+  const list = catWords(state.learnCat);
+  if (state.learnIdx >= list.length) state.learnIdx = 0;
+  if (state.learnIdx < 0) state.learnIdx = list.length - 1;
+  const w = list[state.learnIdx];
+  const c = CATS[w.category];
+  const isDone = store.learned.has(w.id);
+
+  const pills = `
+    <div class="pill-scroll">
+      <button class="chip ${state.learnCat === 'all' ? 'active' : ''}" onclick="setLearnCat('all')">✨ ${t('allTopics')} (150)</button>
+      ${CAT_KEYS.map((k) => {
+        const ct = CATS[k];
+        return `<button class="chip ${state.learnCat === k ? 'active' : ''}" onclick="setLearnCat('${k}')">${ct.icon} ${esc(store.lang === 'bn' ? ct.bn : ct.en)}</button>`;
+      }).join('')}
+    </div>
+  `;
+
+  return `
+    ${pills}
+    <article class="fc-card" id="flashcard" style="background:linear-gradient(145deg,${c.color},${c.color}CC)">
+      <div class="fc-top">
+        <span class="fc-pill">${c.icon} ${esc(store.lang === 'bn' ? c.bn : c.en)}</span>
+        <span class="fc-pill">${state.learnIdx + 1} / ${list.length}</span>
+      </div>
+      <div class="fc-emoji-box" onclick="playWordAudio(${w.id},'ar',document.getElementById('aud-ar'))" role="button" aria-label="${esc(w.english)}">
+        ${w.emoji}
+      </div>
+      <div class="fc-arabic ar-text" onclick="playWordAudio(${w.id},'ar',document.getElementById('aud-ar'))">${esc(w.arabic)}</div>
+      <div class="fc-meanings">
+        <div class="fc-bn">${esc(w.bangla)}</div>
+        <div class="fc-en">${esc(w.english)}</div>
+      </div>
+      <div class="audio-row">
+        <button class="aud-btn" id="aud-ar" onclick="playWordAudio(${w.id},'ar',this)">${t('audAr')}</button>
+        <button class="aud-btn" id="aud-bn" onclick="playWordAudio(${w.id},'bn',this)">${t('audBn')}</button>
+        <button class="aud-btn" id="aud-en" onclick="playWordAudio(${w.id},'en',this)">${t('audEn')}</button>
+      </div>
+      <button class="fc-playall" onclick="playAllThree(${w.id})">${t('playAll')}</button>
+    </article>
+    <div class="fc-nav">
+      <button class="btn btn-soft" onclick="stepLearn(-1)">${t('prev')}</button>
+      <button class="btn ${isDone ? 'btn-emerald' : 'btn-primary'}" onclick="toggleLearned(${w.id})">${isDone ? t('learnedDone') : t('markLearned')}</button>
+      <button class="btn btn-soft" onclick="stepLearn(1)">${t('next')}</button>
+    </div>
+  `;
+}
+function setLearnCat(k) { stopAudio(); state.learnCat = k; state.learnIdx = 0; render(); }
+function stepLearn(d) {
+  stopAudio();
+  const list = catWords(state.learnCat);
+  state.learnIdx = (state.learnIdx + d + list.length) % list.length;
+  render();
+}
+
+/* 3. GAMES HUB & 3 GAME MODES */
+function renderGame() {
+  if (!state.activeGame) return renderGameHub();
+  if (state.activeGame.finished) return renderGameFinish();
+  if (state.activeGame.mode === 'match') return renderMatchGame();
+  return renderChoiceGame();
+}
+
+function renderGameHub() {
+  const pills = `
+    <div class="pill-scroll">
+      <button class="chip ${state.gameCat === 'all' ? 'active' : ''}" onclick="state.gameCat='all';render()">✨ ${t('allTopics')}</button>
+      ${CAT_KEYS.map((k) => {
+        const ct = CATS[k];
+        return `<button class="chip ${state.gameCat === k ? 'active' : ''}" onclick="state.gameCat='${k}';render()">${ct.icon} ${esc(store.lang === 'bn' ? ct.bn : ct.en)}</button>`;
+      }).join('')}
+    </div>
+  `;
+  const modes = [
+    ['listen', '🎧', '#FEF3C7', t('modeListenTitle'), t('modeListenDesc')],
+    ['match', '🧩', '#DCFCE7', t('modeMatchTitle'), t('modeMatchDesc')],
+    ['quiz', '⚡', '#DBEAFE', t('modeQuizTitle'), t('modeQuizDesc')]
+  ];
+  return `
+    <div class="sec-head">
+      <h2>${t('gameHubTitle')}</h2>
+      <span>${t('gameHubSub')}</span>
+    </div>
+    ${pills}
+    <div style="display:flex;flex-direction:column;gap:10px">
+      ${modes.map(([m, ico, bg, title, desc]) => `
+        <button class="game-mode-card ${state.gameMode === m ? 'selected' : ''}" onclick="state.gameMode='${m}';render()">
+          <div class="gm-ico" style="background:${bg}">${ico}</div>
+          <div class="gm-body">
+            <div class="gm-title">${title}</div>
+            <div class="gm-desc">${desc}</div>
+          </div>
+          <span style="font-size:18px">${state.gameMode === m ? '🟠' : '⚪'}</span>
+        </button>
+      `).join('')}
+    </div>
+    <button class="btn btn-primary" style="width:100%;padding:15px;font-size:16px" onclick="startActiveGame()">${t('startGame')}</button>
+  `;
+}
+
+function startActiveGame() {
+  const pool = catWords(state.gameCat);
+  const count = state.gameMode === 'match' ? Math.min(8, pool.length) : Math.min(8, pool.length);
+  const picked = shuffle(pool).slice(0, count);
+
+  if (state.gameMode === 'match') {
+    const round1 = picked.slice(0, 4);
+    const round2 = picked.slice(4, 8);
+    const rounds = round2.length >= 2 ? [round1, round2] : [round1];
+    state.activeGame = {
+      mode: 'match',
+      rounds,
+      roundIdx: 0,
+      leftOrder: shuffle(rounds[0]),
+      rightOrder: shuffle(rounds[0]),
+      selLeft: null,
+      matched: new Set(),
+      mistakes: 0,
+      score: 0,
+      total: rounds.reduce((s, r) => s + r.length, 0),
+      finished: false
+    };
+    render();
+    return;
+  }
+
+  const questions = picked.map((w, i) => {
+    const distractors = shuffle(WORDS.filter((x) => x.id !== w.id)).slice(0, 3);
+    const options = shuffle([w, ...distractors]);
+    const qType = state.gameMode === 'listen'
+      ? 'listen'
+      : ['pic_ar', 'ar_bn', 'ar_en'][i % 3];
+    return { word: w, options, qType, answered: null };
+  });
+
+  state.activeGame = {
+    mode: state.gameMode,
+    questions,
+    idx: 0,
+    score: 0,
+    total: questions.length,
+    finished: false
+  };
+  render();
+  if (state.gameMode === 'listen') {
+    setTimeout(() => playWordAudio(questions[0].word.id, 'ar'), 220);
+  }
+}
+
+function renderChoiceGame() {
+  const g = state.activeGame;
+  const q = g.questions[g.idx];
+  const w = q.word;
+  let promptHTML = '';
+
+  if (q.qType === 'listen') {
+    promptHTML = `
+      <div style="font-size:13px;font-weight:700;color:#B45309;margin-bottom:8px">${t('pickRight')}</div>
+      <button class="btn btn-primary" style="padding:14px 24px;font-size:16px;border-radius:999px" onclick="playWordAudio(${w.id},'ar')">${t('tapToHear')}</button>
+    `;
+  } else if (q.qType === 'pic_ar') {
+    promptHTML = `
+      <div style="font-size:62px;line-height:1.1">${w.emoji}</div>
+      <div style="font-size:17px;font-weight:700;margin-top:4px">${esc(store.lang === 'bn' ? w.bangla : w.english)}</div>
+    `;
+  } else {
+    promptHTML = `
+      <div class="ar-text" style="font-size:48px;font-weight:700;color:var(--ink)" onclick="playWordAudio(${w.id},'ar')">${esc(w.arabic)}</div>
+      <button class="chip" style="margin-top:6px" onclick="playWordAudio(${w.id},'ar')">🔊 ${t('audAr').replace('🔊 ','')}</button>
+    `;
+  }
+
+  const optsHTML = q.options.map((o) => {
+    let cls = '';
+    if (q.answered !== null) {
+      if (o.id === w.id) cls = 'correct';
+      else if (o.id === q.answered) cls = 'wrong';
+    }
+    if (q.qType === 'pic_ar') {
+      return `<button class="q-opt ${cls}" ${q.answered !== null ? 'disabled' : ''} onclick="answerChoice(${o.id})"><span class="opt-ar ar-text">${esc(o.arabic)}</span></button>`;
+    }
+    if (q.qType === 'listen') {
+      return `<button class="q-opt ${cls}" ${q.answered !== null ? 'disabled' : ''} onclick="answerChoice(${o.id})"><span class="opt-em">${o.emoji}</span><span class="opt-txt">${esc(store.lang === 'bn' ? o.bangla : o.english)}</span><span class="opt-sub">${esc(store.lang === 'bn' ? o.english : o.bangla)}</span></button>`;
+    }
+    const mainTxt = q.qType === 'ar_bn' ? o.bangla : o.english;
+    return `<button class="q-opt ${cls}" ${q.answered !== null ? 'disabled' : ''} onclick="answerChoice(${o.id})"><span class="opt-em">${o.emoji}</span><span class="opt-txt">${esc(mainTxt)}</span></button>`;
+  }).join('');
+
+  return `
+    <div class="quiz-card">
+      <div class="q-header">
+        <button class="chip" onclick="state.activeGame=null;render()">✕ ${t('backGames')}</button>
+        <span>${t('roundLabel')} ${g.idx + 1}/${g.total} · ⭐ ${g.score}</span>
+      </div>
+      <div class="q-prompt-box">${promptHTML}</div>
+      <div class="q-options">${optsHTML}</div>
+    </div>
+  `;
+}
+
+function answerChoice(optId) {
+  const g = state.activeGame;
+  const q = g.questions[g.idx];
+  if (q.answered !== null) return;
+  q.answered = optId;
+  if (optId === q.word.id) {
+    g.score++;
+    store.learned.add(q.word.id);
+    playSfx('ok');
+  } else {
+    playSfx('bad');
+  }
+  render();
+  setTimeout(() => {
+    if (!state.activeGame) return;
+    if (g.idx + 1 < g.total) {
+      g.idx++;
+      render();
+      if (g.mode === 'listen') {
+        setTimeout(() => playWordAudio(g.questions[g.idx].word.id, 'ar'), 220);
+      }
+    } else {
+      finishActiveGame();
+    }
+  }, 850);
+}
+
+function renderMatchGame() {
+  const g = state.activeGame;
+  return `
+    <div class="quiz-card">
+      <div class="q-header">
+        <button class="chip" onclick="state.activeGame=null;render()">✕ ${t('backGames')}</button>
+        <span>Round ${g.roundIdx + 1}/${g.rounds.length} · ✅ ${g.score}/${g.total}</span>
+      </div>
+      <div style="font-size:13px;font-weight:600;color:var(--muted);text-align:center;margin-bottom:12px">${t('matchHint')}</div>
+      <div class="match-grid">
+        <div class="match-col">
+          ${g.leftOrder.map((w) => `
+            <button class="match-tile ${g.matched.has(w.id) ? 'done' : ''} ${g.selLeft === w.id ? 'sel' : ''}" onclick="pickMatchLeft(${w.id})">
+              <span class="ar-text" style="font-size:26px;font-weight:700">${esc(w.arabic)}</span>
+              <span style="font-size:11px;color:var(--muted)">🔊</span>
+            </button>
+          `).join('')}
+        </div>
+        <div class="match-col">
+          ${g.rightOrder.map((w) => `
+            <button id="mr-${w.id}" class="match-tile ${g.matched.has(w.id) ? 'done' : ''}" onclick="pickMatchRight(${w.id})">
+              <span style="font-size:26px;line-height:1">${w.emoji}</span>
+              <span style="font-size:13.5px;font-weight:700;margin-top:2px">${esc(store.lang === 'bn' ? w.bangla : w.english)}</span>
+            </button>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function pickMatchLeft(id) {
+  const g = state.activeGame;
+  if (!g || g.matched.has(id)) return;
+  g.selLeft = id;
+  playWordAudio(id, 'ar');
+  render();
+}
+function pickMatchRight(id) {
+  const g = state.activeGame;
+  if (!g || g.matched.has(id) || g.selLeft === null) return;
+  if (g.selLeft === id) {
+    g.matched.add(id);
+    g.score++;
+    g.selLeft = null;
+    store.learned.add(id);
+    playSfx('ok');
+    if (g.matched.size === g.rounds[g.roundIdx].length) {
+      if (g.roundIdx + 1 < g.rounds.length) {
+        g.roundIdx++;
+        g.matched = new Set();
+        g.leftOrder = shuffle(g.rounds[g.roundIdx]);
+        g.rightOrder = shuffle(g.rounds[g.roundIdx]);
+        setTimeout(() => render(), 450);
+        return;
+      } else {
+        setTimeout(() => finishActiveGame(), 450);
+        return;
+      }
+    }
+    render();
+  } else {
+    g.mistakes++;
+    playSfx('bad');
+    const el = document.getElementById(`mr-${id}`);
+    if (el) { el.classList.add('bad'); setTimeout(() => el.classList.remove('bad'), 350); }
+  }
+}
+
+function finishActiveGame() {
+  const g = state.activeGame;
+  g.finished = true;
+  const pct = Math.round((g.score / g.total) * 100);
+  const earned = Math.max(3, g.score * 2);
+  g.earned = earned;
+  g.pct = pct;
+  store.stars += earned;
+  store.gamesWon += 1;
+  if (pct > store.bestScore) store.bestScore = pct;
+  saveStore();
+  playSfx('win');
+  burstConfetti(55);
+  render();
+}
+
+function renderGameFinish() {
+  const g = state.activeGame;
+  return `
+    <div class="quiz-card" style="text-align:center;padding:24px 18px">
+      <div style="font-size:64px;line-height:1">🏆</div>
+      <h2 style="margin:10px 0 6px;font-size:22px">${t('greatJob')}</h2>
+      <div style="font-size:34px;font-weight:700;color:var(--emerald)">${g.score} / ${g.total} (${g.pct}%)</div>
+      <div style="margin:10px auto 18px;display:inline-flex;align-items:center;gap:6px;background:#FEF3C7;color:#B45309;padding:7px 16px;border-radius:999px;font-weight:700">
+        ⭐ +${g.earned} ${t('starsEarned')}
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <button class="btn btn-primary" onclick="startActiveGame()">${t('playAgain')}</button>
+        <button class="btn btn-soft" onclick="state.activeGame=null;render()">${t('backGames')}</button>
+      </div>
+    </div>
+  `;
+}
+
+/* 4. WORD BANK */
+function renderWords() {
+  const q = state.wbQuery.trim().toLowerCase();
+  const list = catWords(state.wbCat).filter((w) => {
+    if (!q) return true;
+    return w.arabic.includes(q) || w.bangla.toLowerCase().includes(q) || w.english.toLowerCase().includes(q);
+  });
+
+  const pills = `
+    <div class="pill-scroll">
+      <button class="chip ${state.wbCat === 'all' ? 'active' : ''}" onclick="state.wbCat='all';render()">✨ ${t('allTopics')}</button>
+      ${CAT_KEYS.map((k) => {
+        const ct = CATS[k];
+        return `<button class="chip ${state.wbCat === k ? 'active' : ''}" onclick="state.wbCat='${k}';render()">${ct.icon} ${esc(store.lang === 'bn' ? ct.bn : ct.en)}</button>`;
+      }).join('')}
+    </div>
+  `;
+
+  return `
+    <input class="search-box" type="search" value="${esc(state.wbQuery)}" placeholder="${t('searchPlaceholder')}" oninput="state.wbQuery=this.value;renderWordGridOnly()">
+    ${pills}
+    <div class="wb-grid" id="wbGrid">${wordCardsHTML(list)}</div>
+  `;
+}
+function wordCardsHTML(list) {
+  if (!list.length) return `<div style="grid-column:1/-1;text-align:center;padding:30px;color:var(--muted);font-weight:600">${t('noResults')}</div>`;
+  return list.map((w) => `
+    <div class="wb-card ${store.learned.has(w.id) ? 'learned' : ''}" onclick="playWordAudio(${w.id},'ar')">
+      ${store.learned.has(w.id) ? '<span class="wb-chk">✅</span>' : ''}
+      <div class="wb-em">${w.emoji}</div>
+      <div class="wb-ar ar-text">${esc(w.arabic)}</div>
+      <div class="wb-bn">${esc(w.bangla)}</div>
+      <div class="wb-en">${esc(w.english)}</div>
+      <div class="wb-aud-mini" onclick="event.stopPropagation()">
+        <button onclick="playWordAudio(${w.id},'ar')">AR</button>
+        <button onclick="playWordAudio(${w.id},'bn')">BN</button>
+        <button onclick="playWordAudio(${w.id},'en')">EN</button>
+      </div>
+    </div>
+  `).join('');
+}
+function renderWordGridOnly() {
+  const el = document.getElementById('wbGrid');
+  if (!el) return;
+  const q = state.wbQuery.trim().toLowerCase();
+  const list = catWords(state.wbCat).filter((w) => !q || w.arabic.includes(q) || w.bangla.toLowerCase().includes(q) || w.english.toLowerCase().includes(q));
+  el.innerHTML = wordCardsHTML(list);
+}
+
+/* 5. STARS, BADGES & CERTIFICATE */
+function renderStars() {
+  const learnedCount = store.learned.size;
+  const badges = [
+    ['🌱', store.lang === 'bn' ? 'প্রথম ধাপ' : 'First Step', learnedCount >= 1],
+    ['📖', store.lang === 'bn' ? '১০ শব্দ' : '10 Words', learnedCount >= 10],
+    ['🌟', store.lang === 'bn' ? '৫০ শব্দ' : '50 Words', learnedCount >= 50],
+    ['🕌', store.lang === 'bn' ? '১০০ শব্দ' : '100 Words', learnedCount >= 100],
+    ['🎮', store.lang === 'bn' ? 'কুইজ হিরো' : 'Quiz Hero', store.gamesWon >= 3],
+    ['👑', store.lang === 'bn' ? 'সাফির চ্যাম্পিয়ন' : 'Safeer Champ', learnedCount >= 150]
+  ];
+  return `
+    <div class="stats-4">
+      <div class="stat-box"><div class="stat-num" style="color:var(--emerald)">${learnedCount}/150</div><div class="stat-lbl">${t('statsLearned')}</div></div>
+      <div class="stat-box"><div class="stat-num" style="color:var(--brand-deep)">⭐ ${store.stars}</div><div class="stat-lbl">${t('statsStars')}</div></div>
+      <div class="stat-box"><div class="stat-num" style="color:var(--blue)">${store.gamesWon}</div><div class="stat-lbl">${t('statsQuizzes')}</div></div>
+      <div class="stat-box"><div class="stat-num" style="color:var(--rose)">${store.bestScore}%</div><div class="stat-lbl">${t('statsBest')}</div></div>
+    </div>
+
+    <div class="sec-head"><h2>${t('badgesTitle')}</h2><span>${badges.filter(b => b[2]).length}/6</span></div>
+    <div class="badge-grid">
+      ${badges.map(([ico, nm, ok]) => `
+        <div class="badge-item ${ok ? 'unlocked' : ''}">
+          <div class="badge-ico">${ico}</div>
+          <div class="badge-nm">${nm}</div>
+        </div>
+      `).join('')}
+    </div>
+
+    <div class="cert-box">
+      <h3 style="margin:0 0 4px;font-size:17px">${t('certTitle')}</h3>
+      <p style="margin:0 0 10px;font-size:12.5px;color:var(--muted)">${t('certSub')}</p>
+      <input class="search-box" id="childNameInput" value="${esc(store.childName)}" placeholder="${t('certPlaceholder')}" oninput="store.childName=this.value;saveStore();drawCert()">
+      <canvas id="certCanvas" class="cert-canvas" width="900" height="600"></canvas>
+      <button class="btn btn-emerald" style="width:100%;margin-top:10px" onclick="downloadCert()">${t('certBtn')}</button>
+    </div>
+
+    <button class="btn btn-soft" style="width:100%;color:var(--rose)" onclick="resetAll()">🗑️ ${t('resetProgress')}</button>
+    ${creditsHTML()}
+  `;
+}
+
+function drawCert() {
+  const c = document.getElementById('certCanvas');
+  if (!c) return;
+  const ctx = c.getContext('2d');
+  const W = c.width, H = c.height;
+  // Cream background
+  ctx.fillStyle = '#FFFDF5';
+  ctx.fillRect(0, 0, W, H);
+  // Gold double border
+  ctx.strokeStyle = '#D97706';
+  ctx.lineWidth = 14;
+  ctx.strokeRect(20, 20, W - 40, H - 40);
+  ctx.strokeStyle = '#0D8A6A';
+  ctx.lineWidth = 4;
+  ctx.strokeRect(36, 36, W - 72, H - 72);
+
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#0D8A6A';
+  ctx.font = 'bold 24px Fredoka, sans-serif';
+  ctx.fillText("KIDDY SAFEERUL QUR'AN · 150 QUR'ANIC WORDS", W / 2, 108);
+
+  ctx.fillStyle = '#D97706';
+  ctx.font = 'bold 46px Fredoka, sans-serif';
+  ctx.fillText('CERTIFICATE OF ACHIEVEMENT', W / 2, 174);
+
+  ctx.fillStyle = '#5B677B';
+  ctx.font = '600 22px Hind Siliguri, sans-serif';
+  ctx.fillText('Proudly Awarded To', W / 2, 232);
+
+  const nm = (store.childName || 'Little Qur\'an Learner').trim();
+  ctx.fillStyle = '#182438';
+  ctx.font = 'bold 50px Hind Siliguri, Fredoka, sans-serif';
+  ctx.fillText(nm, W / 2, 306);
+
+  ctx.strokeStyle = '#F59E0B';
+  ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(220, 326); ctx.lineTo(680, 326); ctx.stroke();
+
+  ctx.fillStyle = '#182438';
+  ctx.font = '600 24px Hind Siliguri, sans-serif';
+  ctx.fillText(`Learned ${store.learned.size} / 150 Qur'anic Words · Earned ⭐ ${store.stars} Stars`, W / 2, 386);
+
+  ctx.fillStyle = '#0D8A6A';
+  ctx.font = 'bold 28px Amiri, serif';
+  ctx.fillText('بَارَكَ اللَّهُ فِيكَ', W / 2, 444);
+
+  ctx.fillStyle = '#5B677B';
+  ctx.font = '500 17px Hind Siliguri, sans-serif';
+  ctx.fillText('Compiled by Dr. Abul Kalam Azad & Eng. Mishrat Azad · Developed by FM Shoriful Islam', W / 2, 526);
+}
+
+function downloadCert() {
+  const c = document.getElementById('certCanvas');
+  if (!c) return;
+  const a = document.createElement('a');
+  a.download = `kiddy-safeer-certificate.png`;
+  a.href = c.toDataURL('image/png');
+  a.click();
+}
+
+function resetAll() {
+  if (!confirm(t('resetConfirm'))) return;
+  store.learned = new Set();
+  store.stars = 0;
+  store.gamesWon = 0;
+  store.bestScore = 0;
+  saveStore();
+  render();
+}
+
+/* Touch swipe on flashcard */
+let touchX = null;
+document.addEventListener('touchstart', (e) => {
+  if (state.route === 'learn' && e.target.closest('#flashcard')) touchX = e.touches[0].clientX;
+}, { passive: true });
+document.addEventListener('touchend', (e) => {
+  if (touchX === null) return;
+  const dx = e.changedTouches[0].clientX - touchX;
+  touchX = null;
+  if (Math.abs(dx) > 55) stepLearn(dx < 0 ? 1 : -1);
+}, { passive: true });
+
+/* PWA install prompt */
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  state.deferredInstall = e;
+  const bar = document.getElementById('installBar');
+  if (bar) bar.classList.add('show');
+});
+function triggerInstall() {
+  if (!state.deferredInstall) return;
+  state.deferredInstall.prompt();
+  state.deferredInstall = null;
+  const bar = document.getElementById('installBar');
+  if (bar) bar.classList.remove('show');
+}
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+
+function render() {
+  updateHeader();
+  renderBottomNav();
+  const root = document.getElementById('app');
+  if (state.route === 'home') root.innerHTML = renderHome();
+  else if (state.route === 'learn') root.innerHTML = renderLearn();
+  else if (state.route === 'game') root.innerHTML = renderGame();
+  else if (state.route === 'words') root.innerHTML = renderWords();
+  else if (state.route === 'stars') {
+    root.innerHTML = renderStars();
+    drawCert();
+  }
+}
+
+document.documentElement.lang = store.lang;
+render();
+</script>
 </body>
 </html>

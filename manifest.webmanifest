@@ -1,0 +1,24 @@
+{
+  "name": "Kiddy Safeerul Qur'an — 150 Qur'anic Words",
+  "short_name": "Kiddy Safeer",
+  "description": "Learn 150 Qur'anic Arabic words with Bangla & English meanings, studio audio, and fun games for kids.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFFBF2",
+  "theme_color": "#F59E0B",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
