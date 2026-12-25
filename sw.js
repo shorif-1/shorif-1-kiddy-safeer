@@ -1,4 +1,4 @@
-const CACHE = 'kiddy-safeer-v7-loud-std';
+const CACHE = 'kiddy-safeer-v8-quiz-cert';
 const ASSETS = [
   './',
   './index.html',
@@ -7,9 +7,9 @@ const ASSETS = [
   './safeer-logo-sm.png',
   './icon-192.png',
   './icon-512.png',
-  './audio_ar.mp3?v=7',
-  './audio_en.mp3?v=7',
-  './audio_bn.mp3?v=7'
+  './audio_ar.mp3?v=8',
+  './audio_en.mp3?v=8',
+  './audio_bn.mp3?v=8'
 ];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
