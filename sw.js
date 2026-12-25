@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kiddy-safeer-v5-premium-fast';
+const CACHE_NAME = 'kiddy-safeer-v6-mockup-loud';
 const CORE_ASSETS = [
   './',
   './index.html',
